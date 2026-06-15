@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clover Origins Trade Value List</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #ddd; margin: 0; padding: 20px; }
+        header { text-align: center; padding: 20px; background: linear-gradient(#1a1a2e, #16213e); border-radius: 12px; margin-bottom: 20px; }
+        h1 { margin: 0; color: #00ffcc; }
+        .controls { margin: 15px 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        input, select, button { padding: 10px; border-radius: 8px; border: none; background: #1f1f2e; color: #ddd; }
+        button { background: #00ffcc; color: #000; font-weight: bold; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1a1a2e; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { background: #16213e; cursor: pointer; }
+        tr:hover { background: #25253b; }
+        .S { color: #ff00ff; } .A { color: #00ff00; } .B { color: #ffff00; } .C { color: #ffaa00; } .D { color: #ff5555; }
+        .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.8em; }
+        footer { text-align: center; margin-top: 30px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 Clover Origins Trade Value List</h1>
+        <p>Organized values for trading Grimoires, Accessories & more • Community-driven estimates</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search item..." onkeyup="filterTable()">
+        <select id="category" onchange="filterTable()">
+            <option value="">All Categories</option>
+            <option value="Grimoire">Grimoires</option>
+            <option value="Accessory">Accessories</option>
+            <option value="Weapon">Weapons</option>
+            <option value="Race">Races / Traits</option>
+        </select>
+        <select id="tier" onchange="filterTable()">
+            <option value="">All Tiers</option>
+            <option value="S++">S++</option>
+            <option value="S+">S+</option>
+            <option value="S">S</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+        </select>
+        <button onclick="filterTable()">Filter</button>
+    </div>
+
+    <table id="valueTable">
+        <thead>
+            <tr>
+                <th onclick="sortTable(0)">Item</th>
+                <th onclick="sortTable(1)">Category</th>
+                <th onclick="sortTable(2)">Tier</th>
+                <th onclick="sortTable(3)">Est. Value (Yen / Trade Points)</th>
+                <th>Notes / How to Get</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Grimoires -->
+            <tr data-category="Grimoire" data-tier="S++">
+                <td>Time Magic</td>
+                <td>Grimoire</td>
+                <td class="S">S++</td>
+                <td>Very High (Mythical) • 500k+ or multiple high items</td>
+                <td>Top PvP. Rare mythical roll.</td>
+            </tr>
+            <tr data-category="Grimoire" data-tier="S+">
+                <td>Light Magic</td>
+                <td>Grimoire</td>
+                <td class="S">S+</td>
+                <td>High (Mythical) • 400k+</td>
+                <td>Best PvE farming. Massive AoE.</td>
+            </tr>
+            <tr data-category="Grimoire" data-tier="S">
+                <td>Wind</td>
+                <td>Grimoire</td>
+                <td class="S">S</td>
+                <td>High (Legendary) • 250k-350k</td>
+                <td>Excellent AoE / farming.</td>
+            </tr>
+            <tr data-category="Grimoire" data-tier="A">
+                <td>Anti-Magic</td>
+                <td>Grimoire</td>
+                <td class="A">A</td>
+                <td>Medium-High (Legendary) • 150k-250k</td>
+                <td>Strong melee scaling + lifesteal.</td>
+            </tr>
+            <tr data-category="Grimoire" data-tier="A">
+                <td>Fire Magna</td>
+                <td>Grimoire</td>
+                <td class="A">A</td>
+                <td>Medium (Epic) • 80k-150k</td>
+                <td>Strong early-mid game.</td>
+            </tr>
+            <!-- Accessories -->
+            <tr data-category="Accessory" data-tier="S+">
+                <td>Litch Wings</td>
+                <td>Accessory</td>
+                <td class="S">S+</td>
+                <td>High • 200k+</td>
+                <td>+25k HP / +500 Mana. Rare Litch Boss drop (1%).</td>
+            </tr>
+            <tr data-category="Accessory" data-tier="S">
+                <td>Purified Boss Cape / Dark Boss Cape</td>
+                <td>Accessory</td>
+                <td class="S">S</td>
+                <td>Medium-High • 100k-180k</td>
+                <td>Event / Admin drops. Huge stats.</td>
+            </tr>
+            <tr data-category="Accessory" data-tier="A">
+                <td>Leather Armor</td>
+                <td>Accessory</td>
+                <td class="A">A</td>
+                <td>Medium • 50k-80k</td>
+                <td>+5k HP. Shop purchase.</td>
+            </tr>
+            <!-- Add more rows as needed -->
+        </tbody>
+    </table>
+
+    <footer>
+        <p>Last updated: June 2026 • Values are community estimates and fluctuate with demand/meta.<br>
+        Trade safely in the in-game Trade Hub! Suggestions? Edit this file or comment.</p>
+    </footer>
+
+    <script>
+        function filterTable() {
+            const search = document.getElementById('search').value.toLowerCase();
+            const category = document.getElementById('category').value;
+            const tier = document.getElementById('tier').value;
+            const rows = document.querySelectorAll('#valueTable tbody tr');
+
+            rows.forEach(row => {
+                const itemText = row.textContent.toLowerCase();
+                const rowCategory = row.getAttribute('data-category');
+                const rowTier = row.getAttribute('data-tier');
+                
+                const matchesSearch = itemText.includes(search);
+                const matchesCategory = !category || rowCategory === category;
+                const matchesTier = !tier || rowTier === tier;
+                
+                row.style.display = (matchesSearch && matchesCategory && matchesTier) ? '' : 'none';
+            });
+        }
+
+        function sortTable(col) {
+            const table = document.getElementById("valueTable");
+            let switching = true;
+            while (switching) {
+                switching = false;
+                const rows = table.rows;
+                for (let i = 1; i < (rows.length - 1); i++) {
+                    let shouldSwitch = false;
+                    const x = rows[i].getElementsByTagName("TD")[col];
+                    const y = rows[i + 1].getElementsByTagName("TD")[col];
+                    if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                }
+                if (shouldSwitch) {
+                    rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                    switching = true;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
